@@ -278,6 +278,8 @@ Hashformers was recognized as **state-of-the-art** for hashtag segmentation at [
 
 - [HashSet -- A Dataset For Hashtag Segmentation (LREC 2022)](https://aclanthology.org/2022.lrec-1.782/)
 
+- [HICL: Hashtag-Driven In-Context Learning for Social Media Natural Language Understanding (IEEE TNNLS 2024)](https://doi.org/10.1109/TNNLS.2024.3384987)
+
 - [Generalizability of Abusive Language Detection Models on Homogeneous German Datasets](https://link.springer.com/article/10.1007/s13222-023-00438-1#Fn3) 
 
 - [The problem of varying annotations to identify abusive language in social media content](https://www.cambridge.org/core/journals/natural-language-engineering/article/problem-of-varying-annotations-to-identify-abusive-language-in-social-media-content/B47FCCCEBF6EDF9C628DCC69EC5E0826)
@@ -285,6 +287,22 @@ Hashformers was recognized as **state-of-the-art** for hashtag segmentation at [
 - [NUSS: An R package for mixed N-grams and unigram sequence segmentation](https://www.sciencedirect.com/science/article/pii/S2352711025002754#bbib0017)
 
 - [Hate Speech Detection in Turkish and Arabic Languages: A Comprehensive Study](https://arxiv.org/html/2607.00143v1)
+
+### Papers Citing Hashformers
+
+- [Making the Memorable Unguessable: PII-Enhanced Password and Honeyword Generation for Usable Security (Financial Cryptography 2026)](https://doi.org/10.1007/978-3-032-36697-9_15)
+
+- [Sentiment analysis for code-mixed low-resource languages: a systematic review of approaches, techniques, applications, challenges, and future directions (Social Network Analysis and Mining, 2026)](https://doi.org/10.1007/s13278-026-01588-2)
+
+- [Bridging resource gaps in cross-lingual sentiment analysis: adaptive self-alignment with data augmentation and transfer learning (PeerJ Computer Science, 2025)](https://doi.org/10.7717/peerj-cs.2851)
+
+- [The diachronic change in linguistic positivity in the academic book reviewing of language studies: a text-mining analysis (Scientometrics, 2024)](https://doi.org/10.1007/s11192-024-05208-8)
+
+- [Empowering crisis information extraction through actionability event schemata and domain-adaptive pre-training (Information & Management, 2024)](https://doi.org/10.1016/j.im.2024.104065)
+
+- [Cross-Lingual Sentiment Analysis with MultiEmo: Exploring Language-Agnostic Models for Emotion Recognition (Preprints, 2024)](https://doi.org/10.20944/preprints202408.1639.v1)
+
+- [Corpus Approaches to Language in Social Media: companion website, hashtag segmentation tools](https://catlism.github.io/data_processing/hashtags.html)
 
 ### Citation
 
