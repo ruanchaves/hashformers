@@ -1,0 +1,71 @@
+name: Health check
+
+# Checks every Monday that hashformers still installs and works with the newest
+# versions of its dependencies, and runs the same checks on pull requests.
+
+on:
+  schedule:
+    - cron: "23 7 * * 1"
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests, Python ${{ matrix.python }}, newest dependencies
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[mcp]" pytest
+          pip freeze > installed.txt
+      - name: Run the tests on CPU
+        # tests/test_segmenter.py needs a GPU and is left out.
+        run: pytest -q --ignore=tests/test_segmenter.py
+      - name: Keep the installed versions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: installed-python-${{ matrix.python }}
+          path: installed.txt
+
+  released:
+    name: The release on PyPI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install hashformers from PyPI
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "hashformers[mcp]"
+          pip freeze | grep -i -E "^(hashformers|transformers|minicons|mcp|huggingface)"
+      - name: Segment a hashtag on CPU
+        run: |
+          python - <<'PY'
+          from hashformers import TransformerWordSegmenter as WordSegmenter
+
+          ws = WordSegmenter(segmenter_model_name_or_path="distilgpt2", segmenter_device="cpu")
+          out = ws.segment(["#weneedanationalpark"])
+          print(out)
+          assert out[0].replace(" ", "") == "weneedanationalpark", out
+          assert " " in out[0], out
+          PY
+      - name: Start the MCP server's command line
+        run: hashformers-mcp --help
