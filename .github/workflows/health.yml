@@ -35,7 +35,7 @@ jobs:
           pip freeze > installed.txt
       - name: Run the tests on CPU
         # tests/test_segmenter.py needs a GPU and is left out.
-        run: pytest -q --ignore=tests/test_segmenter.py
+        run: python -m pytest -q --ignore=tests/test_segmenter.py
       - name: Keep the installed versions
         if: always()
         uses: actions/upload-artifact@v4
